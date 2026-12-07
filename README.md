@@ -96,6 +96,16 @@ A live multi-vendor marketplace that ran on WordPress, WooCommerce and Dokan. I 
 </details>
 
 <details>
+<summary><img src="https://img.shields.io/badge/-AI_%26_ML-c9e7a1?style=flat-square" alt="AI and ML" /> &nbsp;<b>Gesture to text</b> · BSc final project · 2024</summary>
+<br>
+
+- In [hand-gesture-recognition](https://github.com/Yafet01/hand-gesture-recognition), hand signs shown to a webcam are typed as a message. MediaPipe finds 21 landmarks per hand. They are made relative to the wrist and scaled, and a small TensorFlow Lite network names the sign. It scores 95.4% on 1,203 held-out samples.
+- A sign types its phrase only after winning 12 of the last 15 frames with at least 80% confidence, and it must be released before it can type again, so flicker and a held hand don't type twice.
+- It builds on an open-source MediaPipe gesture project, credited in the repo. I added the OK sign from 337 samples I recorded, the typing, a retraining script with a per-sign report, tests, and a port to MediaPipe's current Tasks API.
+
+</details>
+
+<details>
 <summary><img src="https://img.shields.io/badge/-AI_%26_ML-c9e7a1?style=flat-square" alt="AI and ML" /> &nbsp;<b>Medicine forecasting</b> and <b>Impiger Technologies</b> · 2024</summary>
 <br>
 
@@ -112,7 +122,7 @@ Smaller public projects I built to practise.
 
 | Repo | What it is |
 |---|---|
-| [drug-prescription-app](https://github.com/Yafet01/drug-prescription-app) | Forecasts how much of each medicine will be needed each month, from the year, the month and last month's quantity, and charts the next 12 months. Streamlit, scikit-learn, pandas, bcrypt-hashed sign-in |
+| [drug-prescription-app](https://github.com/Yafet01/drug-prescription-app/tree/rewrite/go-react) | Forecasts each medicine's monthly demand for stock planning. A Go API on SQLite with sign-in and roles, and a React and TypeScript app with forecast, what-if and model pages. The forecasting method is picked by backtesting seven candidates over ten past cutoffs. A simple two-months-back rule beat Random Forest and gradient boosting, and the app says so. Go, React, TypeScript, Python, scikit-learn |
 | [blogging-platform](https://github.com/Yafet01/blogging-platform) | REST API with create, read, update and delete for blog posts, using controllers, a Mongoose model, and error and not-found middleware. Node.js, Express, MongoDB |
 | [Task-Tracker-CLI](https://github.com/Yafet01/Task-Tracker-CLI) · [expense-tracker](https://github.com/Yafet01/expense-tracker) · [github-user-activity](https://github.com/Yafet01/github-user-activity) | Node.js command-line tools: tasks by status in a JSON file; expenses with monthly summaries, a budget and CSV export; and a user's recent GitHub events from the public API |
 
