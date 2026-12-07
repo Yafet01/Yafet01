@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 350" width="1000" height="350" role="img" aria-label="Route map of Yafet Tedros's work from 2024 to 2026">
+<style>
+text{font-family:'Segoe UI',Helvetica,Arial,sans-serif}
+.name{font-size:34px;font-weight:600;fill:#fff}
+.sub{font-size:16px;fill:#cfe3dc}
+.lab{font-size:14px;font-weight:500;fill:#fff}
+.lnl{font-size:13px;font-weight:600}
+.yr{font-size:13px;fill:#9fc4ba}
+.line{stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw 1.6s ease-out forwards}
+.stop{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .45s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.train{opacity:0;animation:run linear infinite}
+@keyframes run{0%{opacity:0;transform:translateX(0)}4%{opacity:1}96%{opacity:1}100%{opacity:0;transform:translateX(900px)}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.line,.stop{animation:none;stroke-dashoffset:0;opacity:1}.train{display:none}}
+</style>
+<rect width="1000" height="350" rx="16" fill="#00463c"/>
+<text class="name" x="40" y="62">Yafet Tedros Weldeab</text>
+<text class="sub" x="40" y="92">Software engineer in Kampala · each line is a skill track, each stop a job or project</text>
+<line class="line" style="animation-delay:0.00s" x1="30" y1="165" x2="970" y2="165" stroke="#ff6f59" stroke-width="7" stroke-linecap="round" pathLength="1000"/>
+<text class="lnl" x="34" y="153" fill="#ff6f59">Backend</text>
+<line class="line" style="animation-delay:0.15s" x1="30" y1="220" x2="970" y2="220" stroke="#e6f5c8" stroke-width="7" stroke-linecap="round" pathLength="1000"/>
+<text class="lnl" x="34" y="208" fill="#e6f5c8">AI &amp; ML</text>
+<line class="line" style="animation-delay:0.30s" x1="30" y1="275" x2="970" y2="275" stroke="#5fd3c4" stroke-width="7" stroke-linecap="round" pathLength="1000"/>
+<text class="lnl" x="34" y="263" fill="#5fd3c4">Web &amp; mobile</text>
+<rect class="train" style="animation-duration:11s;animation-delay:2.60s" x="36" y="160" width="30" height="10" rx="5" fill="#00352d" stroke="#ff6f59" stroke-width="2"/>
+<rect class="train" style="animation-duration:11s;animation-delay:8.10s" x="36" y="160" width="30" height="10" rx="5" fill="#00352d" stroke="#ff6f59" stroke-width="2"/>
+<rect class="train" style="animation-duration:14s;animation-delay:3.50s" x="36" y="215" width="30" height="10" rx="5" fill="#00352d" stroke="#e6f5c8" stroke-width="2"/>
+<rect class="train" style="animation-duration:14s;animation-delay:10.50s" x="36" y="215" width="30" height="10" rx="5" fill="#00352d" stroke="#e6f5c8" stroke-width="2"/>
+<rect class="train" style="animation-duration:12s;animation-delay:4.40s" x="36" y="270" width="30" height="10" rx="5" fill="#00352d" stroke="#5fd3c4" stroke-width="2"/>
+<rect class="train" style="animation-duration:12s;animation-delay:10.40s" x="36" y="270" width="30" height="10" rx="5" fill="#00352d" stroke="#5fd3c4" stroke-width="2"/>
+<g class="stop" style="animation-delay:1.20s"><circle cx="135.5" cy="220" r="9" fill="#fff" stroke="#00352d" stroke-width="4"/><text class="lab" x="135.5" y="203" text-anchor="middle">Impiger</text><text class="yr" x="135.5" y="336" text-anchor="middle">2024</text></g>
+<g class="stop" style="animation-delay:1.38s"><circle cx="237.5" cy="220" r="9" fill="#fff" stroke="#00352d" stroke-width="4"/><text class="lab" x="237.5" y="249" text-anchor="middle">Medicine forecasting</text></g>
+<g class="stop" style="animation-delay:1.56s"><circle cx="339.5" cy="165" r="9" fill="#fff" stroke="#00352d" stroke-width="4"/><text class="lab" x="339.5" y="144" text-anchor="middle">ZikiTunes</text><text class="yr" x="339.5" y="336" text-anchor="middle">2025</text></g>
+<g class="stop" style="animation-delay:1.74s"><rect x="439.0" y="154" width="22" height="132" rx="11" fill="#fff" stroke="#00352d" stroke-width="4"/><text class="lab" x="450.0" y="309" text-anchor="middle">African House</text></g>
+<g class="stop" style="animation-delay:1.92s"><rect x="558.0" y="154" width="22" height="132" rx="11" fill="#fff" stroke="#00352d" stroke-width="4"/><text class="lab" x="569.0" y="144" text-anchor="middle">Document platform</text><text class="yr" x="569.0" y="336" text-anchor="middle">2026</text></g>
+<g class="stop" style="animation-delay:2.10s"><circle cx="671.0" cy="220" r="9" fill="#fff" stroke="#00352d" stroke-width="4"/><text class="lab" x="671.0" y="203" text-anchor="middle">ECHO chatbot</text></g>
+<g class="stop" style="animation-delay:2.28s"><circle cx="764.5" cy="220" r="9" fill="#fff" stroke="#00352d" stroke-width="4"/><text class="lab" x="764.5" y="249" text-anchor="middle">Credit scoring</text></g>
+<g class="stop" style="animation-delay:2.46s"><rect x="847.0" y="154" width="22" height="132" rx="11" fill="#fff" stroke="#00352d" stroke-width="4"/><text class="lab" x="858.0" y="309" text-anchor="middle">StokMini</text></g>
+<g class="stop" style="animation-delay:2.64s"><circle cx="943.0" cy="165" r="9" fill="#fff" stroke="#00352d" stroke-width="4"/><text class="lab" x="943.0" y="144" text-anchor="middle">SaccoOS</text></g>
+</svg>
