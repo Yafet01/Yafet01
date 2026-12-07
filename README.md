@@ -14,13 +14,14 @@ I build backend services and APIs, AI features such as document understanding, s
 <summary><img src="https://img.shields.io/badge/-Backend-ff6f59?style=flat-square" alt="Backend" /> <img src="https://img.shields.io/badge/-AI_%26_ML-c9e7a1?style=flat-square" alt="AI and ML" /> <img src="https://img.shields.io/badge/-Web_%26_mobile-5fd3c4?style=flat-square" alt="Web and mobile" /> &nbsp;<b>Enterprise document platform</b> · E&M Technology House · 2026</summary>
 <br>
 
-A multi-tenant system where organisations upload, approve, search and archive documents. I'm its top contributor.
+A multi-tenant system where organisations upload, approve, search and archive documents. I'm its top contributor, with the most commits on the staging branch of a six-person team.
 
-- **Services:** 10+ Spring Boot (Java) microservices behind an API gateway that validates JWTs and rate-limits traffic. Auth, users, documents, workflow, configuration, audit and analytics each run on their own.
-- **Messaging and data:** the services talk through Kafka events, and each owns its own PostgreSQL schema. Files live in MinIO, with compression and duplicate detection.
-- **AI service:** Python and FastAPI. OCR (PaddleOCR, docTR) turns scans into text indexed in Elasticsearch, so search covers what's inside documents. Personal data is detected and masked with Presidio and spaCy, using rules each tenant controls.
-- **Workflows:** maker/checker approvals run on a state machine with SLAs, a reviewer inbox and notifications. They're scoped by branch and department, and every action is written to a tamper-evident audit log.
-- **Delivery:** an Angular frontend, Docker, Helm charts, and a Jenkins pipeline that tests and builds every service. I also brought 80+ screens into one design system and cut the stack's memory needs so it runs on a 16 GB machine.
+- **Services:** Spring Boot (Java) services for auth, users, documents, workflow, configuration, audit and analytics, plus OCR and AI extraction services, all behind an API gateway. I added gateway trust, so services accept identity headers only from the gateway, and signed service-to-service tokens.
+- **Data:** each service owns its PostgreSQL schema, versioned with Flyway. Services exchange Kafka events, and I made listener concurrency configurable. Scheduled jobs use ShedLock so they run once across replicas. Files live in MinIO.
+- **Documents and OCR:** PDFs are split and OCR'd page by page in batches, including TIFF scans, and pages that already hold text skip OCR. The text is indexed in Elasticsearch, so search covers what's inside documents. Personal data is detected with Presidio and spaCy and masked by rules each tenant manages.
+- **Workflows:** maker/checker approvals with delegations, return to a previous reviewer, comments, signatures and a "no approval" path that files a document straight away. Drafts are locked pessimistically so two people can't overwrite each other. Branch access can be granted for a limited time: nobody approves their own request, and a scheduled job removes expired grants. Departments and branches are isolated from each other, and every action goes to an audit log.
+- **AI assistant:** document chat with summaries, voice input, and actions that run only after the user confirms a proposal token. When the LLM is switched off, summaries fall back to an extractive method.
+- **Delivery:** an Angular frontend, Docker, Helm charts and a Jenkins pipeline. I brought 80+ screens into one design system, set production resource limits, sped up the document list and capped the workflow inbox, so the full stack runs on a 16 GB machine.
 
 </details>
 
@@ -30,27 +31,12 @@ A multi-tenant system where organisations upload, approve, search and archive do
 
 A point-of-sale and inventory app now piloting with real shops. I'm the top contributor, with 238 of its 476 commits.
 
-- **Backend:** a Spring Boot REST API on Supabase (PostgreSQL, auth and file storage), with separate dev and production projects.
-- **Web:** React and TypeScript, built with Vite and installable as a PWA. A separate operator console lets the platform owner manage shops and subscriptions.
-- **Android:** the same app packaged with Capacitor, with ML Kit barcode scanning, built to Play Store requirements.
-
-</details>
-
-<details>
-<summary><img src="https://img.shields.io/badge/-AI_%26_ML-c9e7a1?style=flat-square" alt="AI and ML" /> &nbsp;<b>ECHO</b> · banking chatbot for Pearl Bank Uganda · 2026</summary>
-<br>
-
-- I built the message pipeline that classifies intent, sentiment and tone before the bot answers.
-- I also built a knowledge base API and an admin screen for model settings. It runs on self-hosted LLMs through Ollama, with Redis and a Next.js frontend.
-
-</details>
-
-<details>
-<summary><img src="https://img.shields.io/badge/-AI_%26_ML-c9e7a1?style=flat-square" alt="AI and ML" /> &nbsp;<b>Credit scoring</b> · loan default prediction for a SACCO · 2026</summary>
-<br>
-
-- A scikit-learn Random Forest trained on past loans, with a layer of business rules on top.
-- SHAP values explain every prediction, so each score can be justified.
+- **Backend:** a Spring Boot modular monolith with modules for identity, inventory, sales, credit, expenses, procurement, reporting, subscriptions and sync. It runs on Supabase: Supabase issues the JWTs and Spring verifies them, and row-level security backs that up in the database. The schema has 50 SQL migrations, with separate dev and production projects.
+- **Hard problems:** stock and sale operations ran as database functions and could race under concurrent tills, so I serialised them. I also took away anonymous access to the security-definer functions, which skip row-level security.
+- **Offline:** the till keeps working without a connection. It unlocks with the login PIN, reads from a local cache, queues product edits and new items until the server is back, and checks the signed licence token on the device. A Playwright test covers an offline cold start.
+- **Features I built:** a credit book (sell on credit, track who owes what, record repayments) with role rules such as cashiers can read it but not export it, expenses and a profit report, voiding sales, and the shop's activity log.
+- **Operator console:** a separate console where the platform owner lists shops, manages per-person roles and sees an audit trail of operator actions.
+- **Android:** the React and TypeScript app is packaged with Capacitor, with ML Kit barcode scanning. Requests go through native HTTP so the WebView's origin doesn't trip CORS, and native libraries are 16 KB aligned for the Play Store.
 
 </details>
 
@@ -58,8 +44,32 @@ A point-of-sale and inventory app now piloting with real shops. I'm the top cont
 <summary><img src="https://img.shields.io/badge/-Backend-ff6f59?style=flat-square" alt="Backend" /> &nbsp;<b>SaccoOS</b> · platform for savings cooperatives · 2026</summary>
 <br>
 
-- A multi-tenant Spring Boot backend secured as an OAuth2 resource server, with a React frontend and PostgreSQL.
-- Staff ID formats, sign-in methods and other rules are set per tenant, not hard-coded. I lead the architecture and the phased plan the team builds from.
+A multi-tenant platform for SACCOs. I lead it and wrote 136 of its first 156 commits, test first.
+
+- **Tenant isolation in the database:** every table carries a tenant ID under forced row-level security. Foreign keys include the tenant ID too, because Postgres skips row-level security when it checks a foreign key. A schema test fails the build if a new table breaks these rules, and an isolation test proves one tenant can't read another's data.
+- **Auth:** Spring Boot runs as an OAuth2 resource server on Supabase Auth. A token hook adds each user's tenant, role and member ID to their token and strips any of those claims a client tried to send. Permissions are checked on every request. Clients can't reach the database API directly, so all access goes through Spring.
+- **Staff and audit:** invitations that can be cancelled, staff codes that are never issued twice, former staff who keep their member access, and an append-only audit log.
+- **Process:** an 18-part build plan the team claims tasks from, with scripts that track progress and Git hooks that block direct pushes to the main branches.
+
+</details>
+
+<details>
+<summary><img src="https://img.shields.io/badge/-AI_%26_ML-c9e7a1?style=flat-square" alt="AI and ML" /> &nbsp;<b>ECHO</b> · banking chatbot for Pearl Bank Uganda · 2026</summary>
+<br>
+
+- I wrote the first version of the AI service in Python: a pipeline that classifies intent, sentiment and tone, then retrieves knowledge base answers (RAG) or calls banking tools.
+- Sensitive tools ask for a one-time code first, through step-up verification, and every tool call is audit logged. A Node.js orchestrator manages chat sessions.
+- Later I split the pipeline into auth, routing and LLM-execution middleware. I also added a knowledge base upload API, model settings that admins change at runtime, and a script that benchmarks models. It runs on self-hosted LLMs through Ollama, with Redis.
+
+</details>
+
+<details>
+<summary><img src="https://img.shields.io/badge/-AI_%26_ML-c9e7a1?style=flat-square" alt="AI and ML" /> &nbsp;<b>Credit scoring</b> · loan default prediction for a SACCO · 2026</summary>
+<br>
+
+- Trained on 17,000 past loans. I added debt-to-income and loan-to-value features, and balanced the classes with SMOTE on the training split only, so no test data leaks into training.
+- Logistic regression, decision tree, Random Forest and XGBoost are compared on ROC AUC, and the best one is kept. Random Forest won.
+- A Flask API validates each application, scores it and explains the score with SHAP. Business rules then override the model: an applicant must be 18 to 75, debt-to-income can't exceed 60% and loan-to-value can't exceed 100%.
 
 </details>
 
@@ -67,8 +77,13 @@ A point-of-sale and inventory app now piloting with real shops. I'm the top cont
 <summary><img src="https://img.shields.io/badge/-Backend-ff6f59?style=flat-square" alt="Backend" /> <img src="https://img.shields.io/badge/-Web_%26_mobile-5fd3c4?style=flat-square" alt="Web and mobile" /> &nbsp;<b>The African House</b> · marketplace for a client · 2025</summary>
 <br>
 
-- I rebuilt a live WordPress, WooCommerce and Dokan marketplace on Node.js and PostgreSQL, keeping the brand and migrating all live business data.
-- It has token-guarded routes, checkout totals verified on the server, and image compression in the browser before upload.
+A live multi-vendor marketplace that ran on WordPress, WooCommerce and Dokan. I moved it to my own Node.js server on PostgreSQL and kept the brand's look.
+
+- **Migration:** a script pages through the WordPress and WooCommerce APIs and exports the catalogue: 15 products with prices and galleries, 36 categories, 17 Dokan vendor stores, 339 media files, 23 pages and the blog. Import scripts load it into Postgres with upserts, so a re-run updates rows instead of duplicating them. They then reset the ID sequences.
+- **Schema:** relational tables for vendors, categories (a self-referencing tree), products, orders and users. Flexible product data such as galleries, attributes and order lines lives in JSONB, with a GIN index for category filters. The same code runs on SQLite when no database URL is set, so it works offline in development.
+- **Auth:** passwords are hashed with scrypt and sessions use HMAC-signed tokens. Customers and vendors activate their accounts by email, and admins can suspend accounts.
+- **Checkout:** the server re-prices every cart line from the database, so a tampered price in the browser changes nothing. Payment webhooks are checked against a shared secret. Images are compressed in the browser before upload.
+- **Vendors:** onboarding, a setup wizard, a vendor studio for products and store settings, and order fulfilment. It's set up to deploy to Render with a Neon Postgres database, and there are backend and frontend test scripts.
 
 </details>
 
@@ -97,9 +112,9 @@ Smaller public projects I built to practise.
 
 | Repo | What it is |
 |---|---|
-| [drug-prescription-app](https://github.com/Yafet01/drug-prescription-app) | Predicts disease and medicine from prescription data. Streamlit, scikit-learn, pandas, bcrypt-hashed sign-in |
-| [blogging-platform](https://github.com/Yafet01/blogging-platform) | REST API for blog posts. Node.js, Express, MongoDB |
-| [Task-Tracker-CLI](https://github.com/Yafet01/Task-Tracker-CLI) · [expense-tracker](https://github.com/Yafet01/expense-tracker) · [github-user-activity](https://github.com/Yafet01/github-user-activity) | Node.js command-line tools that store data in JSON files or call the GitHub API |
+| [drug-prescription-app](https://github.com/Yafet01/drug-prescription-app) | Forecasts how much of each medicine will be needed each month, from the year, the month and last month's quantity, and charts the next 12 months. Streamlit, scikit-learn, pandas, bcrypt-hashed sign-in |
+| [blogging-platform](https://github.com/Yafet01/blogging-platform) | REST API with create, read, update and delete for blog posts, using controllers, a Mongoose model, and error and not-found middleware. Node.js, Express, MongoDB |
+| [Task-Tracker-CLI](https://github.com/Yafet01/Task-Tracker-CLI) · [expense-tracker](https://github.com/Yafet01/expense-tracker) · [github-user-activity](https://github.com/Yafet01/github-user-activity) | Node.js command-line tools: tasks by status in a JSON file; expenses with monthly summaries, a budget and CSV export; and a user's recent GitHub events from the public API |
 
 ---
 
