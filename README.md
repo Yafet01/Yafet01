@@ -14,7 +14,7 @@ I build backend services and APIs, AI features such as document understanding, s
 <summary><img src="https://img.shields.io/badge/-Backend-ff6f59?style=flat-square" alt="Backend" /> <img src="https://img.shields.io/badge/-AI_%26_ML-c9e7a1?style=flat-square" alt="AI and ML" /> <img src="https://img.shields.io/badge/-Web_%26_mobile-5fd3c4?style=flat-square" alt="Web and mobile" /> &nbsp;<b>Enterprise document platform</b> · E&M Technology House · 2026</summary>
 <br>
 
-A multi-tenant system where organisations upload, approve, search and archive documents. I'm its top contributor, with the most commits on the staging branch of a six-person team.
+A multi-tenant system where organisations upload, approve, search and archive documents. I'm its top contributor, working across the backend services, the AI features and the frontend.
 
 - **Services:** Spring Boot (Java) services for auth, users, documents, workflow, configuration, audit and analytics, plus OCR and AI extraction services, all behind an API gateway. I added gateway trust, so services accept identity headers only from the gateway, and signed service-to-service tokens.
 - **Data:** each service owns its PostgreSQL schema, versioned with Flyway. Services exchange Kafka events, and I made listener concurrency configurable. Scheduled jobs use ShedLock so they run once across replicas. Files live in MinIO.
