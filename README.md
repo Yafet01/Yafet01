@@ -29,7 +29,7 @@ A multi-tenant system where organisations upload, approve, search and archive do
 <summary><img src="https://img.shields.io/badge/-Backend-ff6f59?style=flat-square" alt="Backend" /> <img src="https://img.shields.io/badge/-Web_%26_mobile-5fd3c4?style=flat-square" alt="Web and mobile" /> &nbsp;<b>StokMini</b> · point of sale for small shops · 2026</summary>
 <br>
 
-A point-of-sale and inventory app now piloting with real shops. I'm the top contributor, with 238 of its 476 commits.
+A point-of-sale and inventory app now piloting with real shops. I'm its top contributor, working on the backend, the web app and the Android build.
 
 - **Backend:** a Spring Boot modular monolith with modules for identity, inventory, sales, credit, expenses, procurement, reporting, subscriptions and sync. It runs on Supabase: Supabase issues the JWTs and Spring verifies them, and row-level security backs that up in the database. The schema has 50 SQL migrations, with separate dev and production projects.
 - **Hard problems:** stock and sale operations ran as database functions and could race under concurrent tills, so I serialised them. I also took away anonymous access to the security-definer functions, which skip row-level security.
@@ -44,7 +44,7 @@ A point-of-sale and inventory app now piloting with real shops. I'm the top cont
 <summary><img src="https://img.shields.io/badge/-Backend-ff6f59?style=flat-square" alt="Backend" /> &nbsp;<b>SaccoOS</b> · platform for savings cooperatives · 2026</summary>
 <br>
 
-A multi-tenant platform for SACCOs. I lead it and wrote 136 of its first 156 commits, test first.
+A multi-tenant platform for SACCOs. I lead its development and build it test first.
 
 - **Tenant isolation in the database:** every table carries a tenant ID under forced row-level security. Foreign keys include the tenant ID too, because Postgres skips row-level security when it checks a foreign key. A schema test fails the build if a new table breaks these rules, and an isolation test proves one tenant can't read another's data.
 - **Auth:** Spring Boot runs as an OAuth2 resource server on Supabase Auth. A token hook adds each user's tenant, role and member ID to their token and strips any of those claims a client tried to send. Permissions are checked on every request. Clients can't reach the database API directly, so all access goes through Spring.
