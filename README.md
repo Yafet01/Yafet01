@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./route-map.svg" alt="Route map of my work from 2024 to 2026. Three lines, Backend, AI & ML and Web & mobile, run through my jobs and projects: Impiger, medicine forecasting, ZikiTunes, African House, the document platform, the ECHO chatbot, credit scoring, StokMini and SaccoOS." width="100%" />
+  <img src="./route-map.svg" alt="Route map of my work from 2024 to 2026. Three lines, Backend, AI & ML and Web & mobile, run through my jobs and projects: Impiger, medicine forecasting, ZikiTunes, the document platform, the ECHO chatbot, credit scoring, StokMini, African House and SaccoOS." width="100%" />
 </p>
 
 I build backend services and APIs, AI features such as document understanding, search and chat assistants, and the web and mobile apps on top. My career is drawn above as a metro map. Each line is a skill track, and each stop is a job or project. Where lines meet, a project used all of them.
@@ -74,7 +74,7 @@ A multi-tenant platform for SACCOs. I lead its development and build it test fir
 </details>
 
 <details>
-<summary><img src="https://img.shields.io/badge/-Backend-ff6f59?style=flat-square" alt="Backend" /> <img src="https://img.shields.io/badge/-Web_%26_mobile-5fd3c4?style=flat-square" alt="Web and mobile" /> &nbsp;<b>The African House</b> · marketplace for a client · 2025</summary>
+<summary><img src="https://img.shields.io/badge/-Backend-ff6f59?style=flat-square" alt="Backend" /> <img src="https://img.shields.io/badge/-Web_%26_mobile-5fd3c4?style=flat-square" alt="Web and mobile" /> &nbsp;<b>The African House</b> · marketplace for a client · 2026</summary>
 <br>
 
 A live multi-vendor marketplace that ran on WordPress, WooCommerce and Dokan. I moved it to my own Node.js server on PostgreSQL and kept the brand's look.
