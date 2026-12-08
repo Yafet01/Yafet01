@@ -4,7 +4,7 @@
 
 I build backend services and APIs, AI features such as document understanding, search and chat assistants, and the web and mobile apps on top. My career is drawn above as a metro map. Each line is a skill track, and each stop is a job or project. Where lines meet, a project used all of them.
 
-**Website:** [yafet-tedros.onrender.com](https://yafet-tedros.onrender.com)
+**Website:** [yafet01.github.io/portfolio](https://yafet01.github.io/portfolio/)
 
 **Now:** AI/ML Lead at E&M Technology House, and a core developer at SME Tech Hub. Most of that code is in private company repositories, so the stops are described below. Open one to see how it's built.
 
