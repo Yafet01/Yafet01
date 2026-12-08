@@ -101,7 +101,7 @@ A live multi-vendor marketplace that ran on WordPress, WooCommerce and Dokan. I 
 <summary><img src="https://img.shields.io/badge/-AI_%26_ML-c9e7a1?style=flat-square" alt="AI and ML" /> &nbsp;<b>Gesture to text</b> · BSc final project · 2024</summary>
 <br>
 
-- In [hand-gesture-recognition](https://github.com/Yafet01/hand-gesture-recognition), hand signs shown to a webcam are typed as a message. MediaPipe finds 21 landmarks per hand. They are made relative to the wrist and scaled, and a small TensorFlow Lite network names the sign. It scores 99.4% on 1,203 held-out samples.
+- In [hand-gesture-recognition](https://github.com/Yafet01/hand-gesture-recognition), hand signs shown to a webcam are typed as a message. MediaPipe finds 21 landmarks per hand. They are made relative to the wrist and scaled, and a small TensorFlow Lite network names the sign. It reads 99.5% of signs right on 10,000 hands from people it never trained on.
 - A sign types its phrase only after winning 12 of the last 15 frames with at least 80% confidence, and it must be released before it can type again, so flicker and a held hand don't type twice.
 - It builds on an open-source MediaPipe gesture project, credited in the repo. I added the OK sign from 337 samples I recorded, the typing, a retraining script with a per-sign report, tests, and a port to MediaPipe's current Tasks API.
 - [Try it in the browser](https://gesture-to-text.onrender.com): nothing is uploaded, and anyone can teach it new signs. Record samples from the webcam and the network retrains in the page in a few seconds.
