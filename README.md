@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./route-map.svg" alt="Route map of my work from 2024 to 2026. Three lines, Backend, AI & ML and Web & mobile, run through my jobs and projects: Impiger, medicine forecasting, ZikiTunes, the document platform, the ECHO chatbot, credit scoring, StokMini, African House and SaccoOS." width="100%" />
+  <img src="./route-map.svg" alt="Route map of my work from 2024 to 2026. Three lines, Backend, AI & ML and Web & mobile, run through my jobs and projects: Impiger, medicine forecasting, gesture to text, ZikiTunes, the document platform, the ECHO chatbot, credit scoring, StokMini, African House and SaccoOS." width="100%" />
 </p>
 
 I build backend services and APIs, AI features such as document understanding, search and chat assistants, and the web and mobile apps on top. My career is drawn above as a metro map. Each line is a skill track, and each stop is a job or project. Where lines meet, a project used all of them.
@@ -114,6 +114,8 @@ A live multi-vendor marketplace that ran on WordPress, WooCommerce and Dokan. I 
 
 - As a machine learning intern at Impiger, I helped build models for business use and automated data preparation and training.
 - In [prediction](https://github.com/Yafet01/prediction), I compared Random Forest, gradient boosting, decision tree and linear models on historical medicine data, then served the best one in a Streamlit app.
+- I later rewrote it as [drug-prescription-app](https://github.com/Yafet01/drug-prescription-app): a Go API on SQLite with sign-in and roles, and a React and TypeScript app with forecast, what-if, explore and model pages. The forecasting method is now picked by backtesting seven candidates over ten past cutoffs. A simple two-months-back rule beat Random Forest and gradient boosting, and the app says so.
+- [Try the live demo](https://medicine-demand-forecast.onrender.com). It runs on a free server that sleeps when idle, so the first visit can take up to a minute.
 
 </details>
 
@@ -125,7 +127,6 @@ Smaller public projects I built to practise.
 
 | Repo | What it is |
 |---|---|
-| [drug-prescription-app](https://github.com/Yafet01/drug-prescription-app/tree/rewrite/go-react) | Forecasts each medicine's monthly demand for stock planning. A Go API on SQLite with sign-in and roles, and a React and TypeScript app with forecast, what-if and model pages. The forecasting method is picked by backtesting seven candidates over ten past cutoffs. A simple two-months-back rule beat Random Forest and gradient boosting, and the app says so. Go, React, TypeScript, Python, scikit-learn |
 | [blogging-platform](https://github.com/Yafet01/blogging-platform) | REST API with create, read, update and delete for blog posts, using controllers, a Mongoose model, and error and not-found middleware. Node.js, Express, MongoDB |
 | [Task-Tracker-CLI](https://github.com/Yafet01/Task-Tracker-CLI) · [expense-tracker](https://github.com/Yafet01/expense-tracker) · [github-user-activity](https://github.com/Yafet01/github-user-activity) | Node.js command-line tools: tasks by status in a JSON file; expenses with monthly summaries, a budget and CSV export; and a user's recent GitHub events from the public API |
 
