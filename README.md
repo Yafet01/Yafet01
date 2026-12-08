@@ -113,22 +113,11 @@ A live multi-vendor marketplace that ran on WordPress, WooCommerce and Dokan. I 
 <br>
 
 - As a machine learning intern at Impiger, I helped build models for business use and automated data preparation and training.
-- In [prediction](https://github.com/Yafet01/prediction), I compared Random Forest, gradient boosting, decision tree and linear models on historical medicine data, then served the best one in a Streamlit app.
+- In the first version, I compared Random Forest, gradient boosting, decision tree and linear models on historical medicine data, then served the best one in a Streamlit app.
 - I later rewrote it as [drug-prescription-app](https://github.com/Yafet01/drug-prescription-app): a Go API on SQLite with sign-in and roles, and a React and TypeScript app with forecast, what-if, explore and model pages. The forecasting method is now picked by backtesting seven candidates over ten past cutoffs. A simple two-months-back rule beat Random Forest and gradient boosting, and the app says so.
 - [Try the live demo](https://medicine-demand-forecast.onrender.com). It runs on a free server that sleeps when idle, so the first visit can take up to a minute.
 
 </details>
-
----
-
-### Off the main line
-
-Smaller public projects I built to practise.
-
-| Repo | What it is |
-|---|---|
-| [blogging-platform](https://github.com/Yafet01/blogging-platform) | REST API with create, read, update and delete for blog posts, using controllers, a Mongoose model, and error and not-found middleware. Node.js, Express, MongoDB |
-| [Task-Tracker-CLI](https://github.com/Yafet01/Task-Tracker-CLI) · [expense-tracker](https://github.com/Yafet01/expense-tracker) · [github-user-activity](https://github.com/Yafet01/github-user-activity) | Node.js command-line tools: tasks by status in a JSON file; expenses with monthly summaries, a budget and CSV export; and a user's recent GitHub events from the public API |
 
 ---
 
