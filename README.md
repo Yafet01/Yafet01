@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./route-map.svg" alt="Route map of my work from 2024 to 2026. Three lines, Backend, AI & ML and Web & mobile, run through my jobs and projects: Impiger, medicine forecasting, gesture to text, ZikiTunes, the document platform, the ECHO chatbot, credit scoring, StokMini, African House and SaccoOS." width="100%" />
+  <img src="./route-map.svg" alt="Route map of my work from 2024 to 2026. Three lines, Backend, AI & ML and Web & mobile, run through my jobs and projects: Impiger, medicine forecasting, gesture to text, ZikiTunes, the document platform, the ECHO chatbot, credit scoring, StokMini, African House, SaccoOS and KITS." width="100%" />
 </p>
 
 I build backend services and APIs, AI features such as document understanding, search and chat assistants, and the web and mobile apps on top. My career is drawn above as a metro map. Each line is a skill track, and each stop is a job or project. Where lines meet, a project used all of them.
@@ -11,6 +11,20 @@ I build backend services and APIs, AI features such as document understanding, s
 ---
 
 ### The stops
+
+<details>
+<summary><img src="https://img.shields.io/badge/-Backend-ff6f59?style=flat-square" alt="Backend" /> <img src="https://img.shields.io/badge/-AI_%26_ML-c9e7a1?style=flat-square" alt="AI and ML" /> <img src="https://img.shields.io/badge/-Web_%26_mobile-5fd3c4?style=flat-square" alt="Web and mobile" /> &nbsp;<b>KITS</b> · simulated traffic and toll platform for Kampala · 2026</summary>
+<br>
+
+A fully simulated platform for traffic-signal control and toll billing. Every camera, signal, registry and payment provider is a mock, and the pages say so. **Live demo:** [kits-poc.pages.dev](https://kits-poc.pages.dev), a read-only public view with invented data. The code is in a private repository.
+
+- **Signal control:** an adaptive two-stage junction controller with amber and all-red time, pedestrian minimums and emergency priority, shown live on five junctions. I tested it against fixed, tuned and actuated plans, and in a SUMO model of real Kampala roads. Under heavy demand it was worse than the junction's own plan (27.2 s stopped per vehicle against 18.4 s), and the dashboard shows that result.
+- **Billing:** payment calls happen outside the database lock, requests are idempotent, and after five failed tries a toll is parked for a person to requeue. The audit log is hash-chained, so any edit shows. Plates and phone numbers are encrypted with keys that can be rotated.
+- **Access:** roles decide who sees signals, revenue or the audit log, and combined access needs a second person to approve it. A read-only public viewer sees signals and maps only.
+- **Vision:** a YOLOv8 plate detector and a plate reader trained on Ghanaian plates. The reader got 41% exact on a small held-out set, so plate reading never feeds billing.
+- **Delivery:** a FastAPI backend and a React and MapLibre dashboard, hosted on Render, Cloudflare Pages and Neon. 86 tests run in CI, on SQLite and on PostgreSQL. Putting the database in the same region as the server cut each simulation step from seconds to about 20 ms.
+
+</details>
 
 <details>
 <summary><img src="https://img.shields.io/badge/-Backend-ff6f59?style=flat-square" alt="Backend" /> <img src="https://img.shields.io/badge/-AI_%26_ML-c9e7a1?style=flat-square" alt="AI and ML" /> <img src="https://img.shields.io/badge/-Web_%26_mobile-5fd3c4?style=flat-square" alt="Web and mobile" /> &nbsp;<b>Enterprise document platform</b> · E&M Technology House · 2026</summary>
@@ -128,7 +142,7 @@ A live multi-vendor marketplace that ran on WordPress, WooCommerce and Dokan. I 
 | ![Backend](https://img.shields.io/badge/-Backend-ff6f59?style=flat-square) | Java, Spring Boot, Node.js, Express, Python, FastAPI, Kafka, REST, PostgreSQL, Redis, MongoDB |
 | ![AI & ML](https://img.shields.io/badge/-AI_%26_ML-c9e7a1?style=flat-square) | LLMs and tool-calling agents, Ollama, OCR, spaCy, Presidio, sentence-transformers, scikit-learn, SHAP, PyTorch |
 | ![Web & mobile](https://img.shields.io/badge/-Web_%26_mobile-5fd3c4?style=flat-square) | TypeScript, Angular, React, Next.js, Tailwind CSS, Android with Capacitor |
-| ![Infrastructure](https://img.shields.io/badge/-Infrastructure-00463c?style=flat-square) | Docker, Helm, Jenkins, Elasticsearch, MinIO, Supabase, AWS |
+| ![Infrastructure](https://img.shields.io/badge/-Infrastructure-00463c?style=flat-square) | Docker, Helm, Jenkins, Elasticsearch, MinIO, Supabase, Neon, Render, Cloudflare Pages, AWS |
 
 ---
 
