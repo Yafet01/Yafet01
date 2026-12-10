@@ -27,6 +27,17 @@ A fully simulated platform for traffic-signal control and toll billing. Every ca
 </details>
 
 <details>
+<summary><img src="https://img.shields.io/badge/-AI_%26_ML-c9e7a1?style=flat-square" alt="AI and ML" /> &nbsp;<b>Forecast MCP</b> · MCP server for an AI assistant · 2026</summary>
+<br>
+
+- In [forecast-mcp](https://github.com/Yafet01/forecast-mcp), an AI assistant such as Claude can ask the medicine forecasting app what to order, through four tools: list medicines, forecast demand, suggest an order and report accuracy.
+- It gives the same order quantity as the app's own Order page; I checked both on a live forecast (41 packets).
+- A wrong medicine name returns the list of real names, so the assistant can correct itself. It reads only the app's public, aggregated figures: no patient records and no sign-in.
+- Written in Go on the official MCP Go SDK, over stdio. Tests drive it through a real MCP client against a fake copy of the app.
+
+</details>
+
+<details>
 <summary><img src="https://img.shields.io/badge/-Backend-ff6f59?style=flat-square" alt="Backend" /> <img src="https://img.shields.io/badge/-AI_%26_ML-c9e7a1?style=flat-square" alt="AI and ML" /> <img src="https://img.shields.io/badge/-Web_%26_mobile-5fd3c4?style=flat-square" alt="Web and mobile" /> &nbsp;<b>Enterprise document platform</b> · E&M Technology House · 2026</summary>
 <br>
 
@@ -115,7 +126,7 @@ A live multi-vendor marketplace that ran on WordPress, WooCommerce and Dokan. I 
 <summary><img src="https://img.shields.io/badge/-AI_%26_ML-c9e7a1?style=flat-square" alt="AI and ML" /> &nbsp;<b>Gesture to text</b> · BSc final project · 2024</summary>
 <br>
 
-- In [hand-gesture-recognition](https://github.com/Yafet01/hand-gesture-recognition), hand signs shown to a webcam are typed as a message. MediaPipe finds 21 landmarks per hand. They are made relative to the wrist and scaled, and a small TensorFlow Lite network names the sign. It reads 99.5% of signs right on 10,000 hands from people it never trained on.
+- In [hand-gesture-recognition](https://github.com/Yafet01/hand-gesture-recognition), hand signs shown to a webcam are typed as a message. MediaPipe finds 21 landmarks per hand. They are made relative to the wrist and scaled, and a small TensorFlow Lite network names the sign. It reads 99.4% of signs right on hands of people it never trained on.
 - A sign types its phrase only after winning 12 of the last 15 frames with at least 80% confidence, and it must be released before it can type again, so flicker and a held hand don't type twice.
 - It builds on an open-source MediaPipe gesture project, credited in the repo. I added the OK sign from 337 samples I recorded, the typing, a retraining script with a per-sign report, tests, and a port to MediaPipe's current Tasks API.
 - [Try it in the browser](https://gesture-to-text.onrender.com): nothing is uploaded, and anyone can teach it new signs. Record samples from the webcam and the network retrains in the page in a few seconds.
