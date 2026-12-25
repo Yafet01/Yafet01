@@ -17,7 +17,7 @@ I build backend services and APIs, AI features such as document understanding, s
 
 **[Live demo](https://kits-poc.pages.dev)**: open Tolls and pick one to follow it from camera to payment or enforcement. All data is invented, and the code is private.
 
-- Payment calls are safe to retry, and a hash-chained audit log shows any edit. Plates and phone numbers are encrypted, and visitors only see masked plates.
+- Payment calls are safe to retry, and a hash-chained audit log shows any edit. Plates and phone numbers are encrypted, and plates are masked unless you sign in with a demo staff account.
 - An adaptive signal controller, tested in a SUMO model of real Kampala roads. Under heavy demand it was worse than the junction's own plan, and the dashboard says so.
 - FastAPI, React and PostgreSQL, with 96 tests in CI.
 
