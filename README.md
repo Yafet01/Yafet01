@@ -24,7 +24,7 @@ I build backend services and APIs, AI features such as document understanding, s
 #### Medicine forecasting, and an MCP server for it
 <img src="https://img.shields.io/badge/-Backend-ff6f59?style=flat-square" alt="Backend" /> <img src="https://img.shields.io/badge/-AI_%26_ML-c9e7a1?style=flat-square" alt="AI and ML" />
 
-**[Live demo](https://medicine-demand-forecast.onrender.com)** · [app code](https://github.com/Yafet01/drug-prescription-app) · [MCP server code](https://github.com/Yafet01/forecast-mcp)
+**[Live demo](https://medicine-demand-forecast.onrender.com)** · [app code](https://github.com/Yafet01/medicine-demand-forecast) · [MCP server code](https://github.com/Yafet01/forecast-mcp)
 
 - Forecasts monthly medicine demand for a clinic pharmacy. It backtests seven methods and picks the best; a simple two-months-back rule beat Random Forest and gradient boosting.
 - The MCP server lets an AI assistant such as Claude ask the app what to order.
